@@ -84,18 +84,42 @@ export default function Home() {
   const [pricingTab, setPricingTab] = useState("research"); // "research" | "wealth"
 
   // FAQ Accordions state
-  const [activeFaq, setActiveFaq] = useState({
-    research_0: false,
-    research_1: false,
-    research_2: false,
-    wealth_0: false,
-    wealth_1: false,
-    wealth_2: false,
-  });
+  const [openFaq, setOpenFaq] = useState({});
 
-  const toggleFaq = (key) => {
-    setActiveFaq(prev => ({ ...prev, [key]: !prev[key] }));
+  const toggleFaq = (index) => {
+    setOpenFaq(prev => ({ ...prev, [index]: !prev[index] }));
   };
+
+  const faqData = [
+    {
+      question: "What is the minimum investment to get started with CrispIdea?",
+      answer: "There is no one-size-fits-all minimum — we work with HNIs and ambitious professionals across a range of portfolio sizes. The right starting point depends on your goals, timeline and current financial situation. Speak to an advisor to understand what makes sense for you."
+    },
+    {
+      question: "How is CrispIdea different from a typical wealth manager or robo-advisor?",
+      answer: "Most wealth managers give you a model portfolio built on someone else's research. We are a research house first - our analysts produce original equity research distributed to global institutions - and that same intelligence powers every portfolio we build for individual clients. You get institutional-grade thinking, personalized to your life goals. Besides you save on high commission regular mutual funds and also expensive PMS services. And one also gets exposure to alternate asset classes like global equities when investing through us."
+    },
+    {
+      question: "What kind of goals can CrispIdea help me plan for?",
+      answer: "We build portfolios around the goals that matter most - retirement corpus, children's education, lifestyle milestones like travel or property, and wealth preservation across generations. Each plan is built around your specific timeline, risk appetite and aspirations, not a generic risk category."
+    },
+    {
+      question: "Is CrispIdea regulated? Is my money safe?",
+      answer: "Yes - CrispIdea is a SEBI-registered investment advisor. As a registered advisor, we are bound by SEBI's fiduciary standards, which means we are legally required to act in your interest. Your investments are held in your own demat and bank accounts - we never hold client funds."
+    },
+    {
+      question: "How does CrispIdea personalize my portfolio?",
+      answer: "We apply behavioral finance principles to understand your financial personality - not just your risk tolerance, but your spending behavior, life stage, income trajectory and long-term aspirations. The output is a portfolio constructed specifically for you, reviewed regularly as your life evolves."
+    },
+    {
+      question: "What does the onboarding process look like?",
+      answer: "It starts with a 30-minute discovery call with one of our advisors. We map your current financial position, goals and timeline, then present a personalized plan within 3-5 working days. Once you approve the plan, we handle implementation and provide ongoing monitoring and reviews."
+    },
+    {
+      question: "What kind of returns can I expect when investing through CrispIdea?",
+      answer: "As per SEBI regulations we are not allowed to commit any specific returns as investing in equity markets is considered high risk which could include loss of capital as well. We however pay a lot of attention to creating alpha (excess return over market returns) in your portfolio while minimizing risk (through lower beta and lower volatility). Our model portfolio in 2025 and 2026 delivered 18% compounded returns, however past returns are not indicative of future returns."
+    }
+  ];
 
   // Team leaders data
   const teamDetails = [
@@ -733,7 +757,7 @@ export default function Home() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {/* Institutional 1 */}
-                <div className="bg-white border-t-[3px] border-blue-600 border-x border-b border-[#031333]/8 rounded-xl p-5 flex flex-col justify-between min-h-[220px] hover-card-premium">
+                <div className="bg-white border-t-[6px] border-t-blue-600 border-x border-b border-[#031333]/8 rounded-xl p-5 flex flex-col justify-between min-h-[220px] duration-250 hover:-translate-y-2">
                   <div>
                     <div className="w-9 h-9 rounded bg-[#0077bd]/10 flex items-center justify-center text-[#0077bd] mb-4">
                       <Building className="w-4 h-4" />
@@ -745,13 +769,13 @@ export default function Home() {
                   </div>
                   <div className="flex flex-wrap gap-1.5 mt-auto">
                     {['Equity research', 'Thematic', 'Models', 'QoM'].map(t => (
-                      <span key={t} className="bg-[#0077bd]/10 text-[#0077bd] text-[9px] font-bold px-2 py-0.5 rounded">{t}</span>
+                      <span key={t} className="bg-[#0077bd]/10 text-[#0077bd] text-[11px] font-semibold px-2 py-1 rounded-full">{t}</span>
                     ))}
                   </div>
                 </div>
 
                 {/* Institutional 2 */}
-                <div className="bg-white border-t-[3px] border-blue-600 border-x border-b border-[#031333]/8 rounded-xl p-5 flex flex-col justify-between min-h-[220px] hover-card-premium">
+                <div className="bg-white border-t-[6px] border-t-blue-600 border-x border-b border-[#031333]/8 rounded-xl p-5 flex flex-col justify-between min-h-[220px] duration-250 hover:-translate-y-2">
                   <div>
                     <div className="w-9 h-9 rounded bg-[#0077bd]/10 flex items-center justify-center text-[#0077bd] mb-4">
                       <Layers className="w-4 h-4" />
@@ -763,7 +787,7 @@ export default function Home() {
                   </div>
                   <div className="flex flex-wrap gap-1.5 mt-auto">
                     {['Market intel', 'Benchmarking', 'Thematic'].map(t => (
-                      <span key={t} className="bg-[#0077bd]/10 text-[#0077bd] text-[9px] font-bold px-2 py-0.5 rounded">{t}</span>
+                      <span key={t} className="bg-[#0077bd]/10 text-[#0077bd] text-[11px] font-semibold px-2 py-1 rounded-full">{t}</span>
                     ))}
                   </div>
                 </div>
@@ -781,7 +805,7 @@ export default function Home() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {/* Individual 1 */}
-                <div className="bg-white border-t-[3px] border-[#031333]/15 border-x border-b border-[#031333]/8 rounded-xl p-5 flex flex-col justify-between min-h-[220px] hover-card-premium">
+                <div className="bg-white border-t-[6px] border-t-black/80 border-x border-b border-[#031333]/8 rounded-xl p-5 flex flex-col justify-between min-h-[220px] duration-250 hover:-translate-y-2">
                   <div>
                     <div className="w-9 h-9 rounded bg-[#F2F6E6] flex items-center justify-center text-[#a8c940] mb-4">
                       <Award className="w-4 h-4" />
@@ -793,13 +817,13 @@ export default function Home() {
                   </div>
                   <div className="flex flex-wrap gap-1.5 mt-auto">
                     {['Portfolio mgmt', 'Advisory'].map(t => (
-                      <span key={t} className="bg-[#F2F6E6] text-[#a8c940] text-[9px] font-bold px-2 py-0.5 rounded">{t}</span>
+                      <span key={t} className="bg-[#F2F6E6] text-[#a8c940] text-[11px] font-semibold px-2 py-1 rounded-full">{t}</span>
                     ))}
                   </div>
                 </div>
 
                 {/* Individual 2 */}
-                <div className="bg-white border-t-[3px] border-[#031333]/15 border-x border-b border-[#031333]/8 rounded-xl p-5 flex flex-col justify-between min-h-[220px] hover-card-premium">
+                <div className="bg-white border-t-[6px] border-t-black/80 border-x border-b border-[#031333]/8 rounded-xl p-5 flex flex-col justify-between min-h-[220px] duration-250 hover:-translate-y-2">
                   <div>
                     <div className="w-9 h-9 rounded bg-[#F2F6E6] flex items-center justify-center text-[#a8c940] mb-4">
                       <Users className="w-4 h-4" />
@@ -811,7 +835,7 @@ export default function Home() {
                   </div>
                   <div className="flex flex-wrap gap-1.5 mt-auto">
                     {['Financial planning', 'Active portfolio management'].map(t => (
-                      <span key={t} className="bg-[#F2F6E6] text-[#a8c940] text-[9px] font-bold px-2 py-0.5 rounded text-left">{t}</span>
+                      <span key={t} className="bg-[#F2F6E6] text-[#a8c940] text-[11px] font-semibold px-2 py-1 rounded-full text-left">{t}</span>
                     ))}
                   </div>
                 </div>
@@ -854,7 +878,7 @@ export default function Home() {
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {['Primary research', 'Institutional grade'].map(t => (
-                  <span key={t} className="bg-white border border-[#031333]/8 text-[#031333]/70 text-[11px] font-bold px-2 py-0.5 rounded">{t}</span>
+                  <span key={t} className="bg-[#0077bd]/10 border border-[#0077bd]/40 text-[#031333]/70 text-[11px] font-bold px-2 py-1 rounded-full">{t}</span>
                 ))}
               </div>
             </div>
@@ -873,7 +897,7 @@ export default function Home() {
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {['Earnings quality', 'Entry / exit signals', 'Inst. propensity'].map(t => (
-                  <span key={t} className="bg-white border border-[#031333]/8 text-[#031333]/70 text-[11px] font-bold px-2 py-0.5 rounded">{t}</span>
+                  <span key={t} className="bg-[#0077bd]/10 border border-[#0077bd]/40 text-[#031333]/70 text-[11px] font-bold px-2 py-1 rounded-full">{t}</span>
                 ))}
               </div>
             </div>
@@ -892,7 +916,7 @@ export default function Home() {
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {['25 sub-sectors', 'QoM scoring'].map(t => (
-                  <span key={t} className="bg-white border border-[#031333]/8 text-[#031333]/70 text-[11px] font-bold px-2 py-0.5 rounded">{t}</span>
+                  <span key={t} className="bg-[#0077bd]/10 border border-[#0077bd]/40 text-[#031333]/70 text-[11px] font-bold px-2 py-1 rounded-full">{t}</span>
                 ))}
               </div>
             </div>
@@ -911,7 +935,7 @@ export default function Home() {
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {['Behavioural finance', 'Custom portfolios', 'Goal-based planning'].map(t => (
-                  <span key={t} className="bg-white border border-[#031333]/8 text-[#031333]/70 text-[11px] font-bold px-2 py-0.5 rounded text-left">{t}</span>
+                  <span key={t} className="bg-[#0077bd]/10 border border-[#0077bd]/40 text-[#031333]/70 text-[11px] font-bold px-2 py-1 rounded-full text-left">{t}</span>
                 ))}
               </div>
             </div>
@@ -931,23 +955,23 @@ export default function Home() {
                 Research depth that has driven incremental $10 Tn in market cap on companies covered and delivered 21%+ alpha in 2026, because better insights, systematically applied, compound over time.
               </p>
               <div className="flex flex-wrap gap-2">
-                <span className="bg-white border border-[#031333]/8 text-[#031333] text-xs font-bold px-3 py-1 rounded-full">
+                <span className="bg-white border border-[#031333]/8 text-[#031333] text-xs font-semibold px-3 py-1.5 rounded-full">
                   $10 Tn market cap driven
                 </span>
-                <span className="bg-white border border-[#031333]/8 text-[#031333] text-xs font-bold px-3 py-1 rounded-full">
+                <span className="bg-white border border-[#031333]/8 text-[#031333] text-xs font-semibold px-3 py-1.5 rounded-full">
                   Systematic outperformance
                 </span>
               </div>
             </div>
 
             <div className="flex gap-4 w-full md:w-auto font-mono shrink-0">
-              <div className="bg-white border border-[#031333]/8 rounded-xl p-4 w-36 text-center ">
+              <div className="bg-white border border-[#031333]/8 rounded-xl p-4 w-40 text-center ">
                 <span className="text-xs text-[#031333]/50 font-sans block mb-1">MARKET CAP</span>
-                <span className="text-3xl font-bold text-[#031333]">$10 Tn</span>
+                <span className="text-4xl font-bold text-[#031333]">$10 Tn</span>
               </div>
               <div className="bg-white border border-[#031333]/8 rounded-xl p-4 w-36 text-center ">
                 <span className="text-xs text-[#031333]/50 font-sans block mb-1">1 YR ALPHA</span>
-                <span className="text-3xl font-bold text-[#a8c940]">21%+</span>
+                <span className="text-4xl font-bold text-[#a8c940]">21%+</span>
               </div>
             </div>
           </div>
@@ -1479,7 +1503,7 @@ export default function Home() {
               <span className="text-xs font-bold text-[#a8c940] uppercase tracking-wider block mb-2">
                 BACKED BY EXPERTS
               </span>
-              <h2 className="text-2xl md:text-4xl font-serif font-bold text-[#031333] leading-tight max-w-xl mb-4">
+              <h2 className="text-2xl md:text-5xl font-serif font-bold text-[#031333] leading-tight max-w-[700px] mb-4">
                 The analysts and advisors behind every call.
               </h2>
               <p className="text-base md:text-lg text-[#031333]/70 max-w-xl">
@@ -1635,7 +1659,7 @@ export default function Home() {
               <span className="text-xs font-bold text-[#a8c940] uppercase tracking-wider block mb-2">
                 INSIGHTS
               </span>
-              <h2 className="text-3xl md:text-5xl font-serif font-bold text-[#031333] leading-tight max-w-xl mb-4 line-clamp-2">
+              <h2 className="text-3xl md:text-5xl font-serif font-bold text-[#031333] leading-tight max-w-x mb-4">
                 Thinking that compounds.
               </h2>
             </div>
@@ -2114,123 +2138,62 @@ export default function Home() {
           {/* FAQ Accordions Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-start">
 
-            {/* Left Column: DEEP TECH RESEARCH */}
+            {/* Left Column: INVESTMENT & STRATEGY */}
             <div>
-              <div className="flex items-center gap-2 mb-6 border-b border-[#031333]/8 pb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0077bd]"></span>
-                <span className="text-xs font-bold text-[#031333]/80 uppercase tracking-wider">
-                  DEEP TECH RESEARCH
-                </span>
-              </div>
-
               <div className="space-y-4">
-                {/* Q1 */}
-                <div className="border border-[#031333]/8 rounded-xl bg-[#F8FAFC]/30 overflow-hidden">
-                  <button
-                    onClick={() => toggleFaq("research_0")}
-                    className="w-full px-5 py-4 flex items-center justify-between text-left font-bold text-xs md:text-sm text-[#031333] focus:outline-none"
-                  >
-                    <span>Who uses CrispIdea research?</span>
-                    <span className="text-xs">{activeFaq.research_0 ? '−' : '+'}</span>
-                  </button>
-                  {activeFaq.research_0 && (
-                    <div className="px-5 pb-4 text-xs text-[#031333]/70 leading-relaxed font-medium">
-                      Hedge funds, asset managers, PE/VC firms, brokerages and corporate strategy teams across 18 countries.
+                {faqData.slice(0, 4).map((faq, idx) => {
+                  const isOpen = !!openFaq[idx];
+                  return (
+                    <div key={idx} className="border border-[#031333]/8 rounded-xl bg-[#F8FAFC]/30 overflow-hidden">
+                      <button
+                        onClick={() => toggleFaq(idx)}
+                        className="w-full px-5 py-4 flex items-center justify-between text-left font-semibold text-xs md:text-sm text-[#031333] focus:outline-none"
+                      >
+                        <span className="pr-4">{faq.question}</span>
+                        <span className="text-xs font-serif leading-none">{isOpen ? '−' : '+'}</span>
+                      </button>
+                      <div
+                        className={`grid transition-all duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="px-5 pb-4 pt-1 text-xs text-[#031333]/70 leading-relaxed font-medium">
+                            {faq.answer}
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  )}
-                </div>
-
-                {/* Q2 */}
-                <div className="border border-[#031333]/8 rounded-xl bg-[#F8FAFC]/30 overflow-hidden">
-                  <button
-                    onClick={() => toggleFaq("research_1")}
-                    className="w-full px-5 py-4 flex items-center justify-between text-left font-bold text-xs md:text-sm text-[#031333] focus:outline-none"
-                  >
-                    <span>Can you build a custom coverage universe?</span>
-                    <span className="text-xs">{activeFaq.research_1 ? '−' : '+'}</span>
-                  </button>
-                  {activeFaq.research_1 && (
-                    <div className="px-5 pb-4 text-xs text-[#031333]/70 leading-relaxed font-medium">
-                      Yes — bespoke mandates are our most popular engagement. We assemble dedicated analyst pods around your decision needs.
-                    </div>
-                  )}
-                </div>
-
-                {/* Q3 */}
-                <div className="border border-[#031333]/8 rounded-xl bg-[#F8FAFC]/30 overflow-hidden">
-                  <button
-                    onClick={() => toggleFaq("research_2")}
-                    className="w-full px-5 py-4 flex items-center justify-between text-left font-bold text-xs md:text-sm text-[#031333] focus:outline-none"
-                  >
-                    <span>What is your QoM framework?</span>
-                    <span className="text-xs">{activeFaq.research_2 ? '−' : '+'}</span>
-                  </button>
-                  {activeFaq.research_2 && (
-                    <div className="px-5 pb-4 text-xs text-[#031333]/70 leading-relaxed font-medium">
-                      A proprietary Quality of Management framework combining capital allocation history, governance, incentives and forensic financial review.
-                    </div>
-                  )}
-                </div>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Right Column: WEALTH MANAGEMENT */}
+            {/* Right Column: ADVISORY & OPERATIONS */}
             <div>
-              <div className="flex items-center gap-2 mb-6 border-b border-[#031333]/8 pb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#031333]"></span>
-                <span className="text-xs font-bold text-[#031333]/80 uppercase tracking-wider">
-                  WEALTH MANAGEMENT
-                </span>
-              </div>
-
               <div className="space-y-4">
-                {/* Q1 */}
-                <div className="border border-[#031333]/8 rounded-xl bg-[#F8FAFC]/30 overflow-hidden">
-                  <button
-                    onClick={() => toggleFaq("wealth_0")}
-                    className="w-full px-5 py-4 flex items-center justify-between text-left font-bold text-xs md:text-sm text-[#031333] focus:outline-none"
-                  >
-                    <span>Are you SEBI registered?</span>
-                    <span className="text-xs">{activeFaq.wealth_0 ? '−' : '+'}</span>
-                  </button>
-                  {activeFaq.wealth_0 && (
-                    <div className="px-5 pb-4 text-xs text-[#031333]/70 leading-relaxed font-medium">
-                      Yes. CrispIdea Wealth is a SEBI-registered investment advisor offering goal-based, fiduciary advisory.
+                {faqData.slice(4).map((faq, idx) => {
+                  const globalIdx = idx + 4;
+                  const isOpen = !!openFaq[globalIdx];
+                  return (
+                    <div key={globalIdx} className="border border-[#031333]/8 rounded-xl bg-[#F8FAFC]/30 overflow-hidden">
+                      <button
+                        onClick={() => toggleFaq(globalIdx)}
+                        className="w-full px-5 py-4 flex items-center justify-between text-left font-semibold text-xs md:text-sm text-[#031333] focus:outline-none"
+                      >
+                        <span className="pr-4">{faq.question}</span>
+                        <span className="text-xs font-serif leading-none">{isOpen ? '−' : '+'}</span>
+                      </button>
+                      <div
+                        className={`grid transition-all duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="px-5 pb-4 pt-1 text-xs text-[#031333]/70 leading-relaxed font-medium">
+                            {faq.answer}
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  )}
-                </div>
-
-                {/* Q2 */}
-                <div className="border border-[#031333]/8 rounded-xl bg-[#F8FAFC]/30 overflow-hidden">
-                  <button
-                    onClick={() => toggleFaq("wealth_1")}
-                    className="w-full px-5 py-4 flex items-center justify-between text-left font-bold text-xs md:text-sm text-[#031333] focus:outline-none"
-                  >
-                    <span>Who is the wealth service for?</span>
-                    <span className="text-xs">{activeFaq.wealth_1 ? '−' : '+'}</span>
-                  </button>
-                  {activeFaq.wealth_1 && (
-                    <div className="px-5 pb-4 text-xs text-[#031333]/70 leading-relaxed font-medium">
-                      Salaried professionals, high-income individuals, HNIs and family offices in India.
-                    </div>
-                  )}
-                </div>
-
-                {/* Q3 */}
-                <div className="border border-[#031333]/8 rounded-xl bg-[#F8FAFC]/30 overflow-hidden">
-                  <button
-                    onClick={() => toggleFaq("wealth_2")}
-                    className="w-full px-5 py-4 flex items-center justify-between text-left font-bold text-xs md:text-sm text-[#031333] focus:outline-none"
-                  >
-                    <span>How is your advice different?</span>
-                    <span className="text-xs">{activeFaq.wealth_2 ? '−' : '+'}</span>
-                  </button>
-                  {activeFaq.wealth_2 && (
-                    <div className="px-5 pb-4 text-xs text-[#031333]/70 leading-relaxed font-medium">
-                      Every recommendation is backed by primary research from our institutional research desk — not generic model portfolios.
-                    </div>
-                  )}
-                </div>
+                  );
+                })}
               </div>
             </div>
 

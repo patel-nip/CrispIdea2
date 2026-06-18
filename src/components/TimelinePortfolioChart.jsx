@@ -283,13 +283,13 @@ export default function TimelinePortfolioChart() {
                   tickFormatter={(val) => `${val}%`}
                 />
                 
-                <Tooltip isAnimationActive={false}
+                <Tooltip isAnimationActive={true} animationDuration={300}
                   content={<CustomTooltip />}
                   cursor={{ strokeDasharray: '4 4', stroke: '#a8c940', strokeWidth: 1 }}
                 />
                 
                 {/* Comparative Benchmark Curve */}
-                <Area isAnimationActive={false}
+                <Area isAnimationActive={true} animationDuration={800} animationEasing="ease-in-out"
                   name="Benchmark"
                   type="monotone"
                   dataKey="Benchmark"
@@ -302,7 +302,7 @@ export default function TimelinePortfolioChart() {
                 />
 
                 {/* Primary Performance Curve */}
-                <Area isAnimationActive={false}
+                <Area isAnimationActive={true} animationDuration={800} animationEasing="ease-in-out"
                   name="Performance"
                   type="monotone"
                   dataKey="Performance"

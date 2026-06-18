@@ -184,7 +184,7 @@ h1.font-semibold, h2.font-semibold, h3.font-semibold, h4.font-semibold, h5.font-
 
 .animate-logo-marquee {
   display: flex;
-  animation: logo-marquee 22s linear infinite;
+  animation: logo-marquee 44s linear infinite;
 }
 
 

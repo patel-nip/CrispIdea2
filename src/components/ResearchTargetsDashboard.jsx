@@ -252,13 +252,13 @@ export default function ResearchTargetsDashboard() {
                         tickFormatter={(val) => `$${val}`}
                       />
                       
-                      <Tooltip isAnimationActive={false}
+                      <Tooltip isAnimationActive={true} animationDuration={300}
                         content={<CustomTooltip />}
                         cursor={{ strokeDasharray: '4 4', stroke: '#031333', strokeOpacity: 0.3 }}
                       />
 
                       {/* Dashed Target reference line */}
-                      <Line isAnimationActive={false}
+                      <Line isAnimationActive={true} animationDuration={800} animationEasing="ease-in-out"
                         type="monotone"
                         dataKey="Target"
                         stroke="#031333"
@@ -268,7 +268,7 @@ export default function ResearchTargetsDashboard() {
                       />
                       
                       {/* Price curve */}
-                      <Line isAnimationActive={false}
+                      <Line isAnimationActive={true} animationDuration={800} animationEasing="ease-in-out"
                         type="monotone"
                         dataKey="Price"
                         stroke="#0077bd"

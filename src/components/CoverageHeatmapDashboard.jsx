@@ -364,13 +364,13 @@ export default function CoverageHeatmapDashboard() {
                         tickFormatter={(val) => `$${val}`}
                       />
                       
-                      <Tooltip isAnimationActive={false}
+                      <Tooltip isAnimationActive={true} animationDuration={300}
                         content={<CustomHistoryTooltip />}
                         cursor={{ strokeDasharray: '4 4', stroke: '#031333', strokeOpacity: 0.3 }}
                       />
                       
                       {/* Step Target Curve: Staircase timeline in rich solid black */}
-                      <Line isAnimationActive={false}
+                      <Line isAnimationActive={true} animationDuration={800} animationEasing="ease-in-out"
                         name="Target Price"
                         type="stepAfter"
                         dataKey="Target"
@@ -381,7 +381,7 @@ export default function CoverageHeatmapDashboard() {
                       />
 
                       {/* AdjClose Curve: Smooth continuous spline in rich blue */}
-                      <Line isAnimationActive={false}
+                      <Line isAnimationActive={true} animationDuration={800} animationEasing="ease-in-out"
                         name="Adjusted Close"
                         type="monotone"
                         dataKey="AdjClose"
