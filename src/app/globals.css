@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F8FAFC;
+  --color-cream-light: #FDFDFB;
+  --color-cream-card: #F8FAFC;
+  --color-cream-green: #F2F6E6;
+  --color-forest: #a8c940;
+  --color-forest-dark: #031333;
+  --color-forest-green: #a8c940;
+  --color-charcoal: #031333;
+  --color-charcoal-dark: #031333;
+  
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-sans: var(--font-sans), sans-serif;
+}
+
+:root {
+  --background: #F8FAFC;
+  --foreground: #031333;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom visual utilities */
+.bg-grid {
+  background-size: 60px 60px;
+  background-image: 
+    linear-gradient(to right, rgba(168, 201, 64, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 201, 64, 0.04) 1px, transparent 1px);
+}
+
+.bg-grid-subtle {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(168, 201, 64, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 201, 64, 0.02) 1px, transparent 1px);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a8c940/20;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8c940/40;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Card container refinements */
+div[class*="border-[#031333]"].rounded-2xl:not(.graph-container),
+div[class*="border-[#031333]"].rounded-3xl:not(.graph-container),
+.hover-card-premium {
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-width 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+div[class*="border-[#031333]"].rounded-2xl:not(.graph-container):hover,
+div[class*="border-[#031333]"].rounded-3xl:not(.graph-container):hover,
+.hover-card-premium:hover {
+  transform: translateY(-5px) scale(1.005) translateZ(0) !important;
+  border-color: rgba(3, 19, 51, 0.6) !important;
+  border-width: 0.75px !important;
+}
+
+/* Mini hover card effect (e.g. for the 9 tabs) */
+.hover-card-premium-mini {
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-width 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.hover-card-premium-mini:hover {
+  transform: translateY(-2px) scale(1.002) translateZ(0) !important;
+  border-color: rgba(3, 19, 51, 0.6) !important;
+  border-width: 0.75px !important;
+}
+
+/* Premium dark green gradients for containers */
+.bg-\[\#001a00\], 
+[class*="bg-[#001a00]"] {
+  background: linear-gradient(145deg, #05190e 0%, #0c2b1b 50%, #030f08 100%) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-\[\#001a00\]::after,
+[class*="bg-[#001a00]"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 0% 0%, rgba(168, 201, 64, 0.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.bg-\[\#001a00\],
+[class*="bg-[#001a00]"] {
+  background: linear-gradient(145deg, #072014 0%, #0f3523 50%, #04140c 100%) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+
+.bg-\[\#001a00\]::after,
+[class*="bg-[#001a00]"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 0% 0%, rgba(168, 201, 64, 0.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Global Heading Font-Weight Adjustments: reduce heading thicknesses slightly and make hero headings match other sections */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 500;
+}
+h1.font-black, h2.font-black, h3.font-black, h4.font-black, h5.font-black, h6.font-black {
+  font-weight: 500 !important;
+}
+h1.font-extrabold, h2.font-extrabold, h3.font-extrabold, h4.font-extrabold, h5.font-extrabold, h6.font-extrabold {
+  font-weight: 500 !important;
+}
+h1.font-bold, h2.font-bold, h3.font-bold, h4.font-bold, h5.font-bold, h6.font-bold {
+  font-weight: 500 !important;
+}
+h1.font-semibold, h2.font-semibold, h3.font-semibold, h4.font-semibold, h5.font-semibold, h6.font-semibold {
+  font-weight: 400 !important;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Infinite Marquee Scroll Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.3333%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  animation: marquee 35s linear infinite;
+}
+
+/* Logos Marquee Animation - loops perfectly at -100% */
+@keyframes logo-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-logo-marquee {
+  display: flex;
+  animation: logo-marquee 22s linear infinite;
+}
+
+
+
+/* Disable hover translate for specific elements but keep border hover changes */
+div[class*="border-[#031333]"].rounded-2xl.no-hover-translate:hover,
+div[class*="border-[#031333]"].rounded-3xl.no-hover-translate:hover,
+.hover-card-premium.no-hover-translate:hover {
+  transform: none !important;
+}
