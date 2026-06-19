@@ -594,7 +594,7 @@ export default function Home() {
       </section>
 
       {/* WHAT WE DO SECTION */}
-      <section className="py-20 px-6 lg:px-12 border-b border-[#031333]/8 bg-white">
+      <section className="py-20 px-6 lg:px-12 border-b border-[#031333]/8 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           {/* Section Header */}
           <div className="mb-16 text-left">
@@ -612,7 +612,7 @@ export default function Home() {
           {/* Split Column Cards */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start mb-16">
             {/* Left Card: Institutions */}
-            <div className="border border-[#031333]/8 rounded-2xl p-8 bg-[#F8FAFC]/30 flex flex-col h-full hover:border-[#031333]/12 transition-all hover-card-premium">
+            <div className="border border-[#031333]/8 rounded-2xl p-8 bg-[#F8FAFC]/30 flex flex-col h-full hover:border-[#031333]/12 transition-all bg-white">
               <div className="flex items-center gap-3.5 mb-6">
                 <div className="w-10 h-10 rounded-xl bg-[#a8c940]/10 flex items-center justify-center text-[#a8c940]">
                   <Search className="w-5 h-5 stroke-[2.5]" />
@@ -661,7 +661,7 @@ export default function Home() {
             </div>
 
             {/* Right Card: Individuals */}
-            <div className="border border-[#031333]/8 rounded-2xl p-8 bg-[#F8FAFC]/30 flex flex-col h-full hover:border-[#031333]/12 transition-all hover-card-premium">
+            <div className="border border-[#031333]/8 rounded-2xl p-8 bg-[#F8FAFC]/30 flex flex-col h-full hover:border-[#031333]/12 transition-all bg-white">
               <div className="flex items-center gap-3.5 mb-6">
                 <div className="w-10 h-10 rounded-xl bg-[#a8c940]/10 flex items-center justify-center text-[#a8c940]">
                   <TrendingUp className="w-5 h-5 stroke-[2.5]" />
@@ -711,7 +711,7 @@ export default function Home() {
           </div>
 
           {/* Footer capsule bar */}
-          <div className="bg-[#F8FAFC] border border-[#031333]/10 rounded-[15px] px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-semibold">
+          <div className="bg-white border border-[#031333]/10 rounded-[15px] px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-semibold">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#031333]"></span>
               <span className="md:text-[15px]">Research insights&ensp;</span>
